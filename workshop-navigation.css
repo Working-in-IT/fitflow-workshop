@@ -35,12 +35,32 @@ header[data-data-app-chrome="topbar"] .dashboard-tab:focus-visible {
   outline: 2px solid #7655ce;
   outline-offset: -2px;
 }
+header[data-data-app-chrome="topbar"] .dashboard-tab[aria-selected="true"]:focus-visible {
+  outline-color: #fff;
+}
+header[data-data-app-chrome="topbar"] .dashboard-tab[data-dashboard-tab-id="results"] {
+  max-width: none;
+}
 
 @media (max-width: 430px) {
-  header[data-data-app-chrome="topbar"] .dashboard-tabs-inner { padding-inline: 8px; }
-  header[data-data-app-chrome="topbar"] .dashboard-tabs { gap: 3px; }
+  .dashboard-root:has(> header[data-data-app-chrome="topbar"]) {
+    --dashboard-tabs-expanded-height: 104px;
+  }
+  header[data-data-app-chrome="topbar"] .dashboard-tabs-inner { padding: 6px 8px; }
+  header[data-data-app-chrome="topbar"] .dashboard-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+    gap: 4px;
+    align-items: stretch;
+  }
   header[data-data-app-chrome="topbar"] .dashboard-tab-item .dashboard-tab {
+    width: 100%;
     padding-inline: 6px;
     font-size: 13px;
+  }
+  header[data-data-app-chrome="topbar"] .dashboard-tab-label {
+    white-space: normal;
+    text-align: center;
   }
 }
