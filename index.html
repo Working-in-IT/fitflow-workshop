@@ -32,6 +32,12 @@
 [data-data-status] button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 [data-data-status] textarea{box-sizing:border-box;width:100%;max-width:640px;min-height:160px;resize:vertical;font:12px/1.5 monospace;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;padding:8px}
 </style>
+<!-- The public workshop uses the tab navigation without the authoring toolbar. -->
+<style>
+  header[data-data-app-chrome="topbar"] > .dashboard-topbar-inner {
+    display: none;
+  }
+</style>
 </head>
 <body>
 <div id="root" style="min-height:420px"><div data-data-status role="status">Loading dashboard…</div></div>
