@@ -1,0 +1,46 @@
+.dashboard-root:has(> header[data-data-app-chrome="topbar"]) {
+  --dashboard-topbar-base-height: 1px;
+  --dashboard-tabs-expanded-height: 60px;
+}
+header.dashboard-topbar[data-data-app-chrome="topbar"] > .dashboard-topbar-inner {
+  display: none;
+}
+header[data-data-app-chrome="topbar"] .dashboard-tabs-inner {
+  margin-block: 0;
+  padding-block: 8px;
+}
+header[data-data-app-chrome="topbar"] .dashboard-tabs {
+  gap: 5px;
+  align-items: center;
+}
+header[data-data-app-chrome="topbar"] .dashboard-tabs > .tab-active-indicator {
+  display: none;
+}
+header[data-data-app-chrome="topbar"] .dashboard-tab-item .dashboard-tab {
+  min-height: 44px;
+  padding: 0 clamp(8px, 1.8vw, 15px);
+  border-radius: 8px;
+  font-weight: 560;
+  cursor: pointer;
+}
+header[data-data-app-chrome="topbar"] .dashboard-tab:hover {
+  background: color-mix(in srgb, #7655ce 13%, transparent);
+}
+header[data-data-app-chrome="topbar"] .dashboard-tab[aria-selected="true"] {
+  color: #fff;
+  background: #5034b3;
+  font-weight: 680;
+}
+header[data-data-app-chrome="topbar"] .dashboard-tab:focus-visible {
+  outline: 2px solid #7655ce;
+  outline-offset: -2px;
+}
+
+@media (max-width: 430px) {
+  header[data-data-app-chrome="topbar"] .dashboard-tabs-inner { padding-inline: 8px; }
+  header[data-data-app-chrome="topbar"] .dashboard-tabs { gap: 3px; }
+  header[data-data-app-chrome="topbar"] .dashboard-tab-item .dashboard-tab {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+}
