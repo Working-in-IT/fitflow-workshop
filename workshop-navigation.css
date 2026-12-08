@@ -44,7 +44,7 @@ header[data-data-app-chrome="topbar"] .dashboard-tab[data-dashboard-tab-id="resu
 
 @media (max-width: 430px) {
   .dashboard-root:has(> header[data-data-app-chrome="topbar"]) {
-    --dashboard-tabs-expanded-height: 104px;
+    --dashboard-tabs-expanded-height: 152px;
   }
   header[data-data-app-chrome="topbar"] .dashboard-tabs-inner { padding: 6px 8px; }
   header[data-data-app-chrome="topbar"] .dashboard-tabs {
@@ -63,4 +63,8 @@ header[data-data-app-chrome="topbar"] .dashboard-tab[data-dashboard-tab-id="resu
     white-space: normal;
     text-align: center;
   }
+}
+
+@media (max-width: 430px) {
+  header[data-data-app-chrome="topbar"] .dashboard-tab-item:has([data-dashboard-tab-id="tools"]) { grid-column: 1 / -1; }
 }

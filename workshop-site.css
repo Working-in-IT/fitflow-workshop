@@ -66,3 +66,5 @@
 @media (max-width: 470px) {
   .site-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+@media (max-width: 470px) { .site-tabs a:last-child { grid-column: 1 / -1; } }

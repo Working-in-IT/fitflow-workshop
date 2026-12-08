@@ -40,13 +40,14 @@
 (() => {
   const url = new URL(location.href);
   const tab = url.searchParams.get("tab");
+  if (tab === "tools") { location.replace("./tools.html" + url.hash); return; }
   if (tab === "home" && !/^#fitflow-(?:workshop|dashboard|data|q4-|more-statistics|trends-title|funnel-title|reviews-title|user-title|catalog-title|sources)/.test(url.hash)) location.replace("./" + url.search + url.hash);
   if (tab === "results") location.replace("./results.html" + url.hash);
 })();
 </script>
 </head>
 <body>
-<div id="root" style="min-height:420px"><nav class="site-tabs" aria-label="Разделы FitFlow"><a href="./?view=1&amp;tab=home">Главная</a><a href="./interactive.html?view=1&amp;tab=fitflow">Приложение FitFlow</a><a href="./interactive.html?view=1&amp;tab=analytics">Аналитика</a><a href="./results.html">Результаты воркшопа</a></nav><p data-workshop-loading-link style="text-align:center;margin:0;padding:16px">
+<div id="root" style="min-height:420px"><nav class="site-tabs" aria-label="Разделы FitFlow"><a href="./?view=1&amp;tab=home">Главная</a><a href="./interactive.html?view=1&amp;tab=fitflow">Приложение FitFlow</a><a href="./interactive.html?view=1&amp;tab=analytics">Аналитика</a><a href="./results.html">Результаты воркшопа</a><a href="./tools.html">Полезные инструменты</a></nav><p data-workshop-loading-link style="text-align:center;margin:0;padding:16px">
   <a href="./results.html" style="color:inherit;text-underline-offset:.2em">Открыть лёгкую версию результатов воркшопа</a>
 </p>
 <div data-data-status role="status">Загружаем интерактивный сайт FitFlow…</div></div>
@@ -39873,10 +39874,15 @@ function DashboardContent() {
     { id: "fitflow", label: "Приложение Fitflow", filterIds: [] },
     { id: "analytics", label: "Аналитика", previousLabels: ["Дашборд"], filterIds: ["period", "platform"], aliases: entry.legacy ? ["dashboard"] : [] },
     { id: "results", label: "Результаты воркшопа", filterIds: [] },
+    { id: "tools", label: "Полезные инструменты", filterIds: [] },
   ]);
   react.useEffect(() => {
     if (activeTabId !== "analytics" && entrySection.current) exploreDashboard("analytics");
   }, [activeTabId, exploreDashboard]);
+  react.useEffect(() => {
+    if (activeTabId === "tools") location.replace("./tools.html");
+  }, [activeTabId]);
+  if (activeTabId === "tools") return null;
   if (activeTabId === "results") return jsxRuntime.jsx(WorkshopResults, {} );
   return activeTabId === "analytics"
     ? jsxRuntime.jsx(AnalyticsDashboard, { entrySection: entrySection,
